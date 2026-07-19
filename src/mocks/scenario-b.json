@@ -1,0 +1,93 @@
+{
+  "scenario_id": "B",
+  "currency": "EUR",
+  "claim": {
+    "claim_id": "CLM-2026-04417",
+    "vehicle": "2021 Honda CR-V",
+    "vin_last4": "8821",
+    "market": "Lisbon Metro"
+  },
+  "evidence": [
+    {
+      "id": "img1",
+      "sample_src": "/samples/honda-rear-left.jpg",
+      "label": "Rear-left damage",
+      "quality_status": "pass",
+      "issues": []
+    }
+  ],
+  "input_quality": {
+    "status": "pass",
+    "issues": [],
+    "photo_request_message": null
+  },
+  "findings": [
+    {
+      "id": "f1",
+      "image_id": "img1",
+      "part": "Left rear quarter panel",
+      "damage_type": "Dent",
+      "severity": "Moderate",
+      "confidence": 0.93,
+      "confidence_tier": "high",
+      "confidence_reasons": [
+        "Damage boundary is clearly visible",
+        "Part geometry matches a known in-scope component"
+      ],
+      "evidence_region": { "x": 0.4, "y": 0.5, "w": 0.17, "h": 0.25 },
+      "unknowns": []
+    },
+    {
+      "id": "f2",
+      "image_id": "img1",
+      "part": "Left tail lamp assembly",
+      "damage_type": "Possible crack",
+      "severity": "Minor",
+      "confidence": 0.58,
+      "confidence_tier": "medium",
+      "confidence_reasons": ["Lens edge is partly obscured", "Only one oblique view is available"],
+      "evidence_region": { "x": 0.43, "y": 0.08, "w": 0.17, "h": 0.43 },
+      "unknowns": [
+        {
+          "id": "u1",
+          "subject": "Left tail lamp housing",
+          "description": "Cannot confirm whether the lens crack penetrates the housing"
+        },
+        {
+          "id": "u2",
+          "subject": "Left rear quarter panel / concealed inner panel",
+          "description": "Hidden deformation behind the exterior quarter panel cannot be assessed from this photo"
+        }
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "id": "l1",
+      "finding_id": "f1",
+      "operation": "Repair and refinish left rear quarter panel",
+      "parts_cost": 0,
+      "labor_hours": 3.5,
+      "labor_rate": 62,
+      "line_total": 217
+    },
+    {
+      "id": "l2",
+      "finding_id": "f2",
+      "operation": "Replace left tail lamp assembly",
+      "parts_cost": 284,
+      "labor_hours": 0.8,
+      "labor_rate": 62,
+      "line_total": 333.6
+    }
+  ],
+  "route": "verify",
+  "route_reason": "Weakest material finding: left tail lamp assembly at medium confidence (0.58). Agent review of the highlighted uncertainty is required before submission.",
+  "model_version": "damage-vision v0.3 (mock)",
+  "pricing_source": {
+    "name": "Insurer repair-cost catalog",
+    "version": "2026.07 (mock)",
+    "market": "Lisbon Metro",
+    "effective_date": "2026-07-01"
+  }
+}

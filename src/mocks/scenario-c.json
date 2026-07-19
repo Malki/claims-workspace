@@ -1,0 +1,62 @@
+{
+  "scenario_id": "C",
+  "currency": "EUR",
+  "claim": {
+    "claim_id": "CLM-2026-04531",
+    "vehicle": "2017 BMW 3 Series",
+    "vin_last4": "5502",
+    "market": "Lisbon Metro"
+  },
+  "evidence": [
+    {
+      "id": "img1",
+      "sample_src": "/samples/bmw-left-side.jpg",
+      "label": "Left side of vehicle",
+      "quality_status": "insufficient",
+      "issues": ["Door-frame area partially obstructed; no wide-angle view of the left side."]
+    }
+  ],
+  "input_quality": {
+    "status": "insufficient",
+    "issues": ["Door-frame area partially obstructed; no wide-angle view of the left side."],
+    "photo_request_message": "Please provide one wide-angle photo showing the full left side of the vehicle and one close-up of the front door frame in clear light."
+  },
+  "findings": [
+    {
+      "id": "f1",
+      "image_id": "img1",
+      "part": "Left A-pillar / front door frame",
+      "damage_type": "Possible deformation — not confirmed",
+      "severity": "Unknown",
+      "confidence": 0.41,
+      "confidence_tier": "low",
+      "confidence_reasons": [
+        "Door-frame area is partially obstructed in the available photo",
+        "No wide-angle view of the left side is available for cross-reference"
+      ],
+      "evidence_region": { "x": 0.43, "y": 0.18, "w": 0.15, "h": 0.52 },
+      "unknowns": [
+        {
+          "id": "u1",
+          "subject": "Left A-pillar / structural members",
+          "description": "Cannot confirm whether structural members behind the A-pillar are involved"
+        },
+        {
+          "id": "u2",
+          "subject": "Left front door / concealed area",
+          "description": "Hidden damage behind the exterior door skin cannot be assessed from these photos"
+        }
+      ]
+    }
+  ],
+  "line_items": [],
+  "route": "unable_to_assess",
+  "route_reason": "The submitted photos do not show the full left side or an unobstructed door-frame view. Possible structural involvement cannot be established from photos, so the AI abstains from producing an estimate. Request the specified views; if the condition remains hidden, a physical inspection is required.",
+  "model_version": "damage-vision v0.3 (mock)",
+  "pricing_source": {
+    "name": "Insurer repair-cost catalog",
+    "version": "2026.07 (mock)",
+    "market": "Lisbon Metro",
+    "effective_date": "2026-07-01"
+  }
+}

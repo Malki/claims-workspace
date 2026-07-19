@@ -1,0 +1,85 @@
+{
+  "scenario_id": "A",
+  "currency": "EUR",
+  "claim": {
+    "claim_id": "CLM-2026-04102",
+    "vehicle": "2019 Toyota Corolla",
+    "vin_last4": "3319",
+    "market": "Lisbon Metro"
+  },
+  "evidence": [
+    {
+      "id": "img1",
+      "sample_src": "/samples/corolla-front.jpg",
+      "label": "Front bumper and hood",
+      "quality_status": "pass",
+      "issues": []
+    }
+  ],
+  "input_quality": {
+    "status": "pass",
+    "issues": [],
+    "photo_request_message": null
+  },
+  "findings": [
+    {
+      "id": "f1",
+      "image_id": "img1",
+      "part": "Front bumper cover",
+      "damage_type": "Scrape",
+      "severity": "Minor",
+      "confidence": 0.96,
+      "confidence_tier": "high",
+      "confidence_reasons": [
+        "Damage boundary is fully visible in a straight-on view",
+        "Part geometry matches a known in-scope component"
+      ],
+      "evidence_region": { "x": 0.25, "y": 0.71, "w": 0.36, "h": 0.11 },
+      "unknowns": []
+    },
+    {
+      "id": "f2",
+      "image_id": "img1",
+      "part": "Hood panel",
+      "damage_type": "Scratch",
+      "severity": "Minor",
+      "confidence": 0.91,
+      "confidence_tier": "high",
+      "confidence_reasons": [
+        "Scratch is well-lit and continuous",
+        "No paint delamination or underlying deformation detected"
+      ],
+      "evidence_region": { "x": 0.37, "y": 0.29, "w": 0.28, "h": 0.1 },
+      "unknowns": []
+    }
+  ],
+  "line_items": [
+    {
+      "id": "l1",
+      "finding_id": "f1",
+      "operation": "Refinish front bumper cover",
+      "parts_cost": 120,
+      "labor_hours": 6.5,
+      "labor_rate": 62,
+      "line_total": 523
+    },
+    {
+      "id": "l2",
+      "finding_id": "f2",
+      "operation": "Spot repair hood scratch",
+      "parts_cost": 40,
+      "labor_hours": 2.8,
+      "labor_rate": 62,
+      "line_total": 213.6
+    }
+  ],
+  "route": "review-ready",
+  "route_reason": "All material findings are high confidence and no escalation rule fired. A short agent validation is required before submission to the senior adjuster.",
+  "model_version": "damage-vision v0.3 (mock)",
+  "pricing_source": {
+    "name": "Insurer repair-cost catalog",
+    "version": "2026.07 (mock)",
+    "market": "Lisbon Metro",
+    "effective_date": "2026-07-01"
+  }
+}
