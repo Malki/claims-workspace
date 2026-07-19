@@ -16,7 +16,7 @@ computer-vision accuracy.
 
 - Claim selection and vehicle context.
 - Photo upload or bundled sample evidence.
-- Input-quality checks before inference.
+- Simulated input-quality checks before inference.
 - Annotated damage findings with confidence and explicit limitations.
 - Editable line-item estimates with pricing provenance.
 - Confidence-based routing: **Review-ready**, **Verify**, or
@@ -29,7 +29,7 @@ computer-vision accuracy.
 
 ### Prerequisites
 
-- Node.js `^20.19.0` or `>=22.12.0`
+- Node.js `>=22.12.0`
 - npm
 
 ### Run locally
@@ -94,10 +94,12 @@ The current Nitro build target is `cloudflare-module`, and the production build
 generates `.output/server/wrangler.json`.
 
 ```bash
-npm run build
 npx wrangler login
 npm run deploy
 ```
+
+The deploy script builds the application before publishing the generated
+Cloudflare Worker.
 
 After deployment, verify:
 
@@ -109,8 +111,10 @@ After deployment, verify:
 
 ## Architecture
 
-- **Stack:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and TanStack
-  Router/Start.
+- **Stack:** React, TypeScript, Vite, Tailwind CSS, and TanStack Router/Start.
+- **UI:** the workflow screens use custom Tailwind-styled JSX. A configured
+  shadcn/ui component scaffold is included for future use, but the current
+  screens do not import its components.
 - **Routes:** `/` → `/evidence` → `/review` → `/handoff`.
 - **State:** a typed React context holds the selected claim, uploaded photos,
   per-line decisions, agent-added lines, submission state, and audit trail for
@@ -120,8 +124,9 @@ After deployment, verify:
   pricing provenance.
 - **Sample evidence:** `public/samples/` contains synthetic, AI-generated demo
   images. They do not depict real claims or policyholders.
-- **Route guards:** incomplete or context-free navigation redirects to the
-  appropriate earlier workflow step.
+- **Route guards:** routes without a selected claim redirect to initiation;
+  handoff also redirects to review until every AI estimate line is resolved,
+  or until an agent-authored line exists after AI abstention.
 
 ## Intended production approach
 
